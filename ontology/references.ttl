@@ -1,0 +1,115 @@
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Citation records. This module is not loaded by the reasoned gate.
+# A reasoned module does not import it, so a differing edition string cannot
+# fail the edition check. Nothing here is an owl:imports of a T2 ontology.
+# The citation graph records the dated entries and the latest-version targets.
+# A latest-version link is not the cited edition.
+# No w3id.org IRI is minted.
+
+<https://hiltonroscoe.com/ns/gufo/ruby#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ruby#> , <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    rdfs:label "Ruby annotation citation records"@en ;
+    rdfs:comment "Bookkeeping for the reference rows. Not part of the reasoned module list."@en .
+
+# --- Normative. Recorded by the citation graph. ---
+
+ruby:citedXhtml11 a markup:ReferencedPublication ;
+    rdfs:label "XHTML 1.1"@en ;
+    cit:citedEdition "XHTML 1.1 - Module-based XHTML, 31 May 2001" ;
+    rdfs:comment "T4. No ontology of that edition. The graph also records https://www.w3.org/TR/2010/REC-xhtml11-20101123/ from the latest-version link. That link is not the cited edition and is not markup:amends. No XHTML 1.1 class is declared here."@en .
+
+ruby:citedXhtmlMod a markup:ReferencedPublication ;
+    rdfs:label "Modularization of XHTML"@en ;
+    cit:citedEdition "Modularization of XHTML, 10 April 2001" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xhtmlmod#> ;
+    rdfs:comment "T2. Not imported. The graph also records https://www.w3.org/TR/2010/REC-xhtml-modularization-20100729/ from the latest-version link. That link is not the cited edition. The ruby abstract module aligns in ontology/alignment.ttl."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xhtmlmod#> cit:modeledEdition "XHTML Modularization 1.1 (Second Edition), 29 July 2010" .
+
+ruby:citedXml10 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 (Second Edition)"@en ;
+    cit:citedEdition "XML 1.0 (Second Edition), 6 October 2000" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "T2. Not imported. The graph also records https://www.w3.org/TR/2008/REC-xml-20081126/ because the bibliography offers a latest-version link. That link is not the cited edition. Element and attribute align in ontology/alignment.ttl."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition), 26 November 2008" .
+
+# --- Informative. ---
+
+ruby:citedCss2 a markup:ReferencedPublication ;
+    rdfs:label "CSS2"@en ;
+    cit:citedEdition "Cascading Style Sheets, level 2, 12 May 1998" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/css#> ;
+    rdfs:comment "T2, informative. Not imported. This recommendation does not state styling rules, so no CSS class is declared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/css#> cit:modeledEdition "Cascading Style Sheets Level 2 Revision 1 (CSS 2.1), 7 June 2011" .
+
+ruby:citedCss3Ruby a markup:ReferencedPublication ;
+    rdfs:label "CSS3 module: Ruby"@en ;
+    cit:citedEdition "CSS3 module: Ruby, Working Draft, 16 February 2001" ;
+    rdfs:comment "T4, informative. No ontology of that draft. The CSS ontology models CSS 2.1, not this module."@en .
+
+ruby:citedRubyDraft a markup:ReferencedPublication ;
+    rdfs:label "Ruby in the Hypertext Markup Language"@en ;
+    cit:citedEdition "Ruby in the Hypertext Markup Language, Internet Draft, 28 February 1997" ;
+    rdfs:comment "T4, informative. The recommendation marks the draft expired. No ontology."@en .
+
+ruby:citedHtml4 a markup:ReferencedPublication ;
+    rdfs:label "HTML 4.01"@en ;
+    cit:citedEdition "HTML 4.01, 24 December 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/html#> ;
+    rdfs:comment "T2, informative. Not imported. No HTML class is declared here."@en .
+
+<https://hiltonroscoe.com/ns/gufo/html#> cit:modeledEdition "HTML5, 28 October 2014" .
+
+ruby:citedJis4051 a markup:ReferencedPublication ;
+    rdfs:label "JIS X 4051-1995"@en ;
+    cit:citedEdition "JIS X 4051-1995" ;
+    rdfs:comment "T4, informative. No ontology."@en .
+
+ruby:citedJis4052 a markup:ReferencedPublication ;
+    rdfs:label "JIS X 4052:2000"@en ;
+    cit:citedEdition "JIS X 4052:2000" ;
+    rdfs:comment "T4, informative. No ontology."@en .
+
+ruby:citedModSchema a markup:ReferencedPublication ;
+    rdfs:label "Modularization of XHTML in XML Schema"@en ;
+    cit:citedEdition "Modularization of XHTML in XML Schema, Working Draft, 22 March 2001" ;
+    rdfs:comment "T4, informative. No ontology."@en .
+
+ruby:citedXsdStructures a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1: Structures"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures, 2 May 2001" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> ;
+    rdfs:comment "T2, informative. Not imported. No schema-component class is declared here."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition "XSD 1.1 Part 1: Structures, 5 April 2012" .
+
+ruby:citedXsdDatatypes a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2: Datatypes"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes, latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "T2, informative. The recommendation names the latest version and does not date it. A latest-version link does not select 5 April 2012. Not imported. No datatype class is declared here."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "XSD 1.1 Part 2: Datatypes, 5 April 2012" .
+
+ruby:citedXsl a markup:ReferencedPublication ;
+    rdfs:label "XSL"@en ;
+    cit:citedEdition "Extensible Stylesheet Language (XSL), Candidate Recommendation, 21 November 2000" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xslfo#> ;
+    rdfs:comment "T2, informative. Not imported. No formatting-object class is declared here."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xslfo#> cit:modeledEdition "Extensible Stylesheet Language (XSL) Version 1.1, 5 December 2006" .
+
+ruby:citedXslt a markup:ReferencedPublication ;
+    rdfs:label "XSLT 1.0"@en ;
+    cit:citedEdition "XSLT 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xslt30#> ;
+    rdfs:comment "T2, informative. Not imported. No transformation class is declared here."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#> cit:modeledEdition "XSL Transformations (XSLT) Version 3.0, 8 June 2017" .

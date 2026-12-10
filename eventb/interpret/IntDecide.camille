@@ -1,0 +1,26 @@
+machine IntDecide /* Abstract machine for an interpreter that finishes a conformance decision. The accept and reject obligations stay in the ontology. */
+
+sees IntCtx
+
+variables
+  phase /* Current processing phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event decide /* Finish the conformance decision for one piece of ruby markup. */
+  any interpreter
+  where
+  @grd_phase phase=pending
+  @grd_interpreter interpreter∈Interpreter
+  then
+  @act_phase phase ≔ decided
+  end
+
+end

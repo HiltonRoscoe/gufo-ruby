@@ -1,0 +1,76 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+
+# Behavioral sentences of Ruby Annotation, 31 May 2001, considered for Rodin.
+# Not part of the reasoned ontology. The spine does not import this document or the vocabulary.
+# Rows name OWL IRIs. They do not owl:imports the spine.
+# Camille under eventb/ is the source. Rodin XML is generated and is not committed.
+
+<https://hiltonroscoe.com/ns/gufo/ruby#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Ruby Annotation Event-B coverage"@en ;
+    rdfs:comment "The prohibition on a third ruby text container, and the interpreter's conformance decision. Camille under eventb/ is the source."@en .
+
+ruby:EventB-rtc-interpreter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-the-rtc-element" ;
+    ebcov:status "context" ;
+    ebcov:subject ruby:Interpreter ;
+    ebcov:rodinComponent "RtcCtx.buc" ;
+    ebcov:rodinElement "Interpreter" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ruby#ExcessRtc; carrier: https://hiltonroscoe.com/ns/gufo/ruby#Interpreter; class: Classification; claim: the interpreter set is the carrier of the interpreter kind. The kind stays in the ontology."@en ;
+    rdfs:label "rtc-interpreter Event-B coverage"@en .
+
+ruby:EventB-rtc-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-the-rtc-element" ;
+    ebcov:status "machine" ;
+    ebcov:subject ruby:ExcessRtc ;
+    ebcov:rodinComponent "RtcReject.bum" ;
+    ebcov:rodinElement "rejectExcess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "interpreter∈Interpreter" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ruby#ExcessRtc; carrier: https://hiltonroscoe.com/ns/gufo/ruby#Interpreter; class: Transition; claim: while the check is pending, a third ruby text container is rejected. The edition forbids more than two rtc elements inside a ruby element. The cardinality axiom stays in the ontology."@en ;
+    rdfs:label "rtc-event Event-B coverage"@en .
+
+ruby:EventB-rtc-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-the-rtc-element" ;
+    ebcov:status "refinement" ;
+    ebcov:subject ruby:ExcessRtc ;
+    ebcov:rodinComponent "RtcReject_flag.bum" ;
+    ebcov:rodinElement "rejectExcess" ;
+    ebcov:refines "rejectExcess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "interpreter∈Interpreter" ;
+    ebcov:action "phase ≔ rejected" ;
+    ebcov:action "rejectedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ruby#ExcessRtc; carrier: https://hiltonroscoe.com/ns/gufo/ruby#Interpreter; class: Transition; claim: the concrete event keeps the abstract guard and sets the flag as the phase changes."@en ;
+    rdfs:label "rtc-flag-event Event-B coverage"@en .
+
+ruby:EventB-interpret-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fig3.8" ;
+    ebcov:status "machine" ;
+    ebcov:subject ruby:Interpreter ;
+    ebcov:rodinComponent "IntDecide.bum" ;
+    ebcov:rodinElement "decide" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "interpreter∈Interpreter" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ruby#Interpreter; carrier: https://hiltonroscoe.com/ns/gufo/ruby#Interpreter; class: Transition; claim: while a decision is pending, the interpreter finishes it. The edition requires an interpreter to accept conforming markup and reject markup that does not conform. The verdict stays in the ontology classes."@en ;
+    rdfs:label "interpret-event Event-B coverage"@en .
+
+ruby:EventB-interpret-flag-event a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fig3.8" ;
+    ebcov:status "refinement" ;
+    ebcov:subject ruby:Interpreter ;
+    ebcov:rodinComponent "IntDecide_flag.bum" ;
+    ebcov:rodinElement "decide" ;
+    ebcov:refines "decide" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "interpreter∈Interpreter" ;
+    ebcov:action "phase ≔ decided" ;
+    ebcov:action "decidedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/ruby#Interpreter; carrier: https://hiltonroscoe.com/ns/gufo/ruby#Interpreter; class: Transition; claim: the concrete event keeps the abstract guard and sets the flag as the phase changes."@en ;
+    rdfs:label "interpret-flag-event Event-B coverage"@en .

@@ -1,0 +1,114 @@
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# Edition: Ruby Annotation, W3C Recommendation 31 May 2001.
+# The pinned file is the dated recommendation, including the markup-error
+# correction of 25 June 2008 that the same file announces. No separate erratum
+# is pinned. Pin: references/ruby-annotation.html
+# Source: https://www.w3.org/TR/2001/REC-ruby-20010531/
+# Reference rows are fixed here, and again in docs/clause-map.md, before any domain axiom.
+# This spine imports gUFO and markup only. It declares no domain class.
+# Domain modules are ontology/elements.ttl, ontology/conformance.ttl, and ontology/notes.ttl.
+# The citation-record module is ontology/references.ttl. A reasoned module does not import it.
+# The alignment module is ontology/alignment.ttl. It is the only module that uses
+# https://hiltonroscoe.com/ns/gufo/markup#alignsWith. It does not import the other ontology.
+# License: https://creativecommons.org/licenses/by/4.0/legalcode
+
+<https://hiltonroscoe.com/ns/gufo/ruby#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Ruby Annotation spine"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    rdfs:comment """
+        Spine for Ruby Annotation, W3C Recommendation 31 May 2001
+        (markup errors corrected 25 June 2008 in the same file).
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared in this file.
+
+        Reference rows, before any axiom of a construct. The same rows are in
+        docs/clause-map.md and in the module that carries the axiom.
+        The citation graph records the dated bibliographic entries and the
+        documents now at the latest-version links. A latest-version link does
+        not make the cited edition that later document.
+
+        gUFO. Import. http://purl.org/nemo/gufo#
+        markup. Import. Publication, formal language, constraint, violation,
+        amends, and alignsWith stay in https://hiltonroscoe.com/ns/gufo/markup#.
+
+        XML 1.0 (Second Edition), 6 October 2000. T2.
+        https://hiltonroscoe.com/ns/gufo/xml# models the Fifth Edition, 26 November 2008.
+        The graph also records https://www.w3.org/TR/2008/REC-xml-20081126/ because
+        the bibliography offers a latest-version link. That link is not the cited edition.
+        Citation. Not an import. Not a subclass. The ruby element and the common
+        attribute align in ontology/alignment.ttl. This owner axiom is false of the
+        ruby element: an XML element is not limited to the six ruby names, and it
+        is not forbidden from containing an element of its own name. A ruby base
+        forbids a ruby element as a descendant.
+
+        Modularization of XHTML, 10 April 2001. T2.
+        https://hiltonroscoe.com/ns/gufo/xhtmlmod# models XHTML Modularization 1.1
+        (Second Edition), 29 July 2010. The graph also records
+        https://www.w3.org/TR/2010/REC-xhtml-modularization-20100729/ from the
+        latest-version link. That link is not the cited edition.
+        Citation. Not an import. Not a subclass. The ruby abstract module aligns
+        with the modularization abstract module. This owner axiom is false here:
+        a 2010 abstract module sits in the 2010 host-language conformance rules.
+        The 2001 ruby module does not.
+
+        XHTML 1.1 - Module-based XHTML, 31 May 2001. T4.
+        No ontology of that edition. The graph also records
+        https://www.w3.org/TR/2010/REC-xhtml11-20101123/ from the latest-version
+        link. That later edition is not cited, and it is not markup:amends.
+        This ontology declares no XHTML 1.1 element class.
+
+        HTML 4.01, 24 December 1999, informative. T2.
+        https://hiltonroscoe.com/ns/gufo/html# models HTML5, 28 October 2014.
+        Citation. Not an import. No HTML class is declared here.
+
+        Cascading Style Sheets, level 2, 12 May 1998, informative. T2.
+        https://hiltonroscoe.com/ns/gufo/css# models CSS 2.1, 7 June 2011.
+        Citation. Not an import. Presentation is not specified here, so no CSS class
+        is declared.
+
+        XSLT 1.0, 16 November 1999, informative. T2.
+        https://hiltonroscoe.com/ns/gufo/xslt30# models XSLT 3.0, 8 June 2017.
+        Citation. Not an import. No transformation class is declared here.
+
+        XSL, Candidate Recommendation, 21 November 2000, informative. T2.
+        https://hiltonroscoe.com/ns/gufo/xslfo# models XSL 1.1, 5 December 2006.
+        Citation. Not an import. No formatting-object class is declared here.
+
+        XML Schema Part 1: Structures, 2 May 2001, informative. T2.
+        https://hiltonroscoe.com/ns/gufo/xsdstr# models XSD 1.1 Part 1, 5 April 2012.
+        Citation. Not an import. No schema-component class is declared here.
+
+        XML Schema Part 2: Datatypes, named only as the latest version, informative. T2.
+        https://hiltonroscoe.com/ns/gufo/xsddt# models XSD 1.1 Part 2, 5 April 2012.
+        A latest-version link does not select that date. Not an import.
+        No datatype class is declared here.
+
+        CSS3 module: Ruby, Working Draft, 16 February 2001, informative. T4.
+        No ontology of that draft. The CSS ontology does not model it.
+        JIS X 4051-1995, JIS X 4052:2000, the expired ruby internet draft of
+        28 February 1997, and Modularization of XHTML in XML Schema,
+        Working Draft, 22 March 2001. T4. No ontology.
+        Grove, XDM, the function library, and serialization are not incorporated.
+        They are not imported.
+
+        ruby:specQuote is unused. Clause numbers use
+        https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        Definitions in later modules are original wording.
+    """@en .
+
+dct:license a owl:AnnotationProperty .
+
+ruby:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

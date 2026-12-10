@@ -1,0 +1,59 @@
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Informative sections. Rendering is not a set of presentation rules.
+# The introduction says presentation belongs to the style sheet language.
+# CSS2 of 12 May 1998 is cited and not imported.
+
+<https://hiltonroscoe.com/ns/gufo/ruby#notes> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ruby#> ;
+    rdfs:label "Ruby annotation notes"@en .
+
+skos:definition a owl:AnnotationProperty .
+
+ruby:RenderingConsideration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "rendering consideration"@en ;
+    skos:definition "An informative note on how ruby is usually presented: font size, position, non-visual reading, or a fallback other than the rp element. This recommendation does not state a styling rule."@en ;
+    cov:clauseNumber "3-1-ruby-on-the-web-vs-traditional-typographic-usage" , "3-2-font-size-of-ruby-text" , "3-3-positioning-of-ruby-text" , "fig3.4" , "fig3.6" , "3-6-alternatives-to-the-rp-element" .
+
+ruby:RubyDtdModule a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:ModuleImplementation ;
+    rdfs:label "ruby DTD module"@en ;
+    skos:definition "The informative XHTML DTD module that implements the ruby abstract module for XHTML 1.1."@en ;
+    cov:clauseNumber "a-ruby-module-for-xhtml" ;
+    rdfs:comment "Appendix A is informative. XHTML 1.1 of 31 May 2001 is cited and not imported. The DTD token order is not an OWL sequence."@en .
+
+ruby:DesignNote a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "design note"@en ;
+    skos:definition "An informative note on a design choice in the ruby markup."@en ;
+    cov:clauseNumber "b-notes-on-design-decisions" .
+
+ruby:CompatibilityNote a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "compatibility note"@en ;
+    skos:definition "An informative note on how ruby markup behaves for an older user agent."@en ;
+    cov:clauseNumber "c-notes-on-backwards-compatibility" .
+
+ruby:DefinedTerm a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "defined term"@en ;
+    skos:definition "A term the informative glossary defines for this recommendation, including simple ruby markup, complex ruby markup, group ruby, and monoruby."@en ;
+    cov:clauseNumber "d-glossary" .
+
+ruby:EditionDelta a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "edition delta"@en ;
+    skos:definition "A record of differences from the Proposed Recommendation. It is not a second language."@en ;
+    cov:clauseNumber "g-SR" .
+
+ruby:ReferenceList a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "reference list"@en ;
+    skos:definition "The list of publications this recommendation cites. Each publication is a citation record, not a class of this namespace."@en ;
+    cov:clauseNumber "normative-references" , "xml1" .

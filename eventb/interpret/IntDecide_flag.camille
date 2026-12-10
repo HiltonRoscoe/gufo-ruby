@@ -1,0 +1,34 @@
+machine IntDecide_flag /* Superposition refinement. phase is retained. decidedFlag is new. The gluing invariant is phase = decided exactly when decidedFlag is TRUE. */
+
+refines IntDecide
+
+sees IntCtx
+
+variables
+  phase /* Current processing phase. */
+  decidedFlag /* Concrete flag for the after-state. Not an OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag decidedFlag∈BOOL
+  @glue phase=decided⇔decidedFlag=TRUE /* Gluing invariant. The concrete flag is true exactly in the after-phase. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag decidedFlag ≔ FALSE
+  end
+
+  event decide /* Refines the abstract event and sets the flag. */
+  refines decide
+  any interpreter
+  where
+  @grd_phase phase=pending
+  @grd_interpreter interpreter∈Interpreter
+  then
+  @act_phase phase ≔ decided
+  @act_flag decidedFlag ≔ TRUE
+  end
+
+end

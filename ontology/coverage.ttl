@@ -1,0 +1,174 @@
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#coverage> a owl:Ontology ;
+    dc:title "gUFO-Ruby Annotation clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-w3c-recommendation-31-may-2001-markup-errors-corrected-25-june-2008> a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-31-may-2001-markup-errors-corrected-25-june-2008" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RubyAnnotationRecommendation> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-abstract> a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RubyAnnotationRecommendation> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-status-of-this-document> a cov:ClauseCoverage ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RubyAnnotationRecommendation> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-contents> a cov:ClauseCoverage ;
+    cov:clauseNumber "contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The contents heading is a navigation listing of later headings. It states no rule of ruby markup." .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-1-1-what-is-ruby> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-what-is-ruby" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RubyText> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-1-2-1-simple-ruby-markup> a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-1-simple-ruby-markup" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#SimpleRuby> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-fig1.5> a cov:ClauseCoverage ;
+    cov:clauseNumber "fig1.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#Rp> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-fig1.8> a cov:ClauseCoverage ;
+    cov:clauseNumber "fig1.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#ComplexRuby> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-fig1.10> a cov:ClauseCoverage ;
+    cov:clauseNumber "fig1.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RubyMarkupLanguage> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-2-formal-definition-of-ruby-markup> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-formal-definition-of-ruby-markup" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RubyMarkupLanguage> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-2-1-abstract-definition-of-ruby-markup> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-abstract-definition-of-ruby-markup" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RubyAbstractModule> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-rp-abstract> a cov:ClauseCoverage ;
+    cov:clauseNumber "rp-abstract" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#Ruby> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-2-3-the-rbc-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-the-rbc-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#Rbc> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-2-4-the-rtc-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-the-rtc-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#Rtc> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-2-5-the-rb-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-the-rb-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#Rb> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-2-6-the-rt-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-6-the-rt-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#Rt> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-2-7-the-rp-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-the-rp-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#Rp> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-3-1-ruby-on-the-web-vs-traditional-typographic-usage> a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-ruby-on-the-web-vs-traditional-typographic-usage" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RenderingConsideration> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-3-2-font-size-of-ruby-text> a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-font-size-of-ruby-text" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RenderingConsideration> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-3-3-positioning-of-ruby-text> a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-positioning-of-ruby-text" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RenderingConsideration> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-fig3.4> a cov:ClauseCoverage ;
+    cov:clauseNumber "fig3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RenderingConsideration> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-fig3.6> a cov:ClauseCoverage ;
+    cov:clauseNumber "fig3.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RenderingConsideration> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-3-6-alternatives-to-the-rp-element> a cov:ClauseCoverage ;
+    cov:clauseNumber "3-6-alternatives-to-the-rp-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RenderingConsideration> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-fig3.8> a cov:ClauseCoverage ;
+    cov:clauseNumber "fig3.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#ConformanceClaim> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-appendices> a cov:ClauseCoverage ;
+    cov:clauseNumber "appendices" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendices heading only introduces later annexes. It states no rule of ruby markup." .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-a-ruby-module-for-xhtml> a cov:ClauseCoverage ;
+    cov:clauseNumber "a-ruby-module-for-xhtml" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#RubyDtdModule> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-b-notes-on-design-decisions> a cov:ClauseCoverage ;
+    cov:clauseNumber "b-notes-on-design-decisions" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#DesignNote> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-c-notes-on-backwards-compatibility> a cov:ClauseCoverage ;
+    cov:clauseNumber "c-notes-on-backwards-compatibility" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#CompatibilityNote> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-d-glossary> a cov:ClauseCoverage ;
+    cov:clauseNumber "d-glossary" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#DefinedTerm> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-g-SR> a cov:ClauseCoverage ;
+    cov:clauseNumber "g-SR" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#EditionDelta> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-acknowledgements> a cov:ClauseCoverage ;
+    cov:clauseNumber "acknowledgements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The acknowledgements name contributors. They state no rule of ruby markup." .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-normative-references> a cov:ClauseCoverage ;
+    cov:clauseNumber "normative-references" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#ReferenceList> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Coverage-xml1> a cov:ClauseCoverage ;
+    cov:clauseNumber "xml1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/ruby#ReferenceList> .

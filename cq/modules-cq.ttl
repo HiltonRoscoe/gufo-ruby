@@ -1,0 +1,99 @@
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#modules-cq> a owl:Ontology ;
+    rdfs:label "Ruby annotation competency questions"@en ;
+    rdfs:comment "Positives are entailments. Negatives are an asserted disjointness and an inconsistency probe."@en .
+
+ruby:cq-defines-language a cq:Question ;
+    cq:id "defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          <https://hiltonroscoe.com/ns/gufo/ruby#recommendation>
+            markup:defines <https://hiltonroscoe.com/ns/gufo/ruby#rubyLanguage> .
+        }
+        """ .
+
+ruby:cq-simple-is-ruby a cq:Question ;
+    cq:id "simple-is-ruby" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ruby: <https://hiltonroscoe.com/ns/gufo/ruby#>
+        ASK { ruby:sampleSimple a ruby:SimpleRuby . }
+        """ .
+
+ruby:cq-text-annotates-base a cq:Question ;
+    cq:id "text-annotates-base" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ruby: <https://hiltonroscoe.com/ns/gufo/ruby#>
+        ASK { ruby:sampleText ruby:annotates ruby:sampleBase . }
+        """ .
+
+ruby:cq-ruby-element a cq:Question ;
+    cq:id "ruby-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ruby: <https://hiltonroscoe.com/ns/gufo/ruby#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { ruby:Ruby rdfs:subClassOf ruby:RubyElement . }
+        """ .
+
+ruby:cq-document-is-simple a cq:Question ;
+    cq:id "document-is-simple" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ruby: <https://hiltonroscoe.com/ns/gufo/ruby#>
+        ASK { ruby:sampleDocument a ruby:SimpleRubyDocument . }
+        """ .
+
+ruby:cq-complex-has-container a cq:Question ;
+    cq:id "complex-has-container" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX ruby: <https://hiltonroscoe.com/ns/gufo/ruby#>
+        ASK {
+          ruby:sampleComplex ruby:hasChild ruby:sampleTextContainer .
+          ruby:sampleTextContainer a ruby:Rtc .
+        }
+        """ .
+
+ruby:cq-disjoint-simple-complex a cq:Question ;
+    cq:id "disjoint-simple-complex" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/ruby#SimpleRuby> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/ruby#ComplexRuby> .
+
+ruby:cq-third-rtc a cq:Question ;
+    cq:id "third-rtc" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        ruby:hasChild a owl:ObjectProperty .
+        ruby:probeComplex a ruby:ComplexRuby .
+        ruby:probeRtc1 a ruby:Rtc .
+        ruby:probeRtc2 a ruby:Rtc .
+        ruby:probeRtc3 a ruby:Rtc .
+        ruby:probeComplex ruby:hasChild ruby:probeRtc1 , ruby:probeRtc2 , ruby:probeRtc3 .
+        [ a owl:AllDifferent ;
+          owl:members ( ruby:probeRtc1 ruby:probeRtc2 ruby:probeRtc3 ) ] .
+        """ .

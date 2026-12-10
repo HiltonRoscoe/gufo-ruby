@@ -1,0 +1,14 @@
+context IntCtx /* Carrier sets for accepting conforming markup and rejecting the rest. Interpreter stands for the interpreter kind. Phase is machine state. */
+
+sets
+  Interpreter /* Individuals of the interpreter kind. */
+  Phase /* Processing phase. Machine state, not an OWL class. */
+
+constants
+  pending
+  decided
+
+axioms
+  @phases partition(Phase,{pending},{decided}) /* The two phases are distinct and exhaust Phase. */
+
+end
