@@ -1,0 +1,14 @@
+context RtcCtx /* Carrier sets for the limit of two ruby text containers. Interpreter stands for the interpreter kind. Phase is machine state. */
+
+sets
+  Interpreter /* Individuals of the interpreter kind. The Rodin name is Interpreter so the component does not redeclare the class. */
+  Phase /* Processing phase. Machine state, not an OWL class. */
+
+constants
+  pending
+  rejected
+
+axioms
+  @phases partition(Phase,{pending},{rejected}) /* The two phases are distinct and exhaust Phase. */
+
+end

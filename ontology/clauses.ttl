@@ -1,0 +1,273 @@
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#clauses> a owl:Ontology ;
+    dc:title "gUFO-Ruby Annotation clause manifest"@en ;
+    rdfs:comment "Leaf sections of the pinned recommendation. Parents are omitted except the opening of section 2, which states that the section is normative. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-w3c-recommendation-31-may-2001-markup-errors-corrected-25-june-2008> a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-31-may-2001-markup-errors-corrected-25-june-2008" ;
+    cov:clauseTitle "W3C  Recommendation  31 May 2001 (Markup errors corrected 25 June 2008)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "w3c-recommendation-31-may-2001-markup-errors-corrected-25-june-2008"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-abstract> a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "abstract"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-status-of-this-document> a cov:Clause ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:clauseTitle "Status of This Document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "status-of-this-document"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-contents> a cov:Clause ;
+    cov:clauseNumber "contents" ;
+    cov:clauseTitle "Contents"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "contents"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-1-1-what-is-ruby> a cov:Clause ;
+    cov:clauseNumber "1-1-what-is-ruby" ;
+    cov:clauseTitle "1.1 What is ruby?"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1-1-what-is-ruby"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-1-2-1-simple-ruby-markup> a cov:Clause ;
+    cov:clauseNumber "1-2-1-simple-ruby-markup" ;
+    cov:clauseTitle "1.2.1 Simple ruby markup"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1-2-1-simple-ruby-markup"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-fig1.5> a cov:Clause ;
+    cov:clauseNumber "fig1.5" ;
+    cov:clauseTitle "1.2.2 Simple ruby  markup with parentheses"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "fig1.5"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-fig1.8> a cov:Clause ;
+    cov:clauseNumber "fig1.8" ;
+    cov:clauseTitle "1.2.3 Complex ruby markup"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "fig1.8"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-fig1.10> a cov:Clause ;
+    cov:clauseNumber "fig1.10" ;
+    cov:clauseTitle "1.2.4 Summary"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "fig1.10"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-2-formal-definition-of-ruby-markup> a cov:Clause ;
+    cov:clauseNumber "2-formal-definition-of-ruby-markup" ;
+    cov:clauseTitle "2.  Formal definition of ruby  markup"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "2-formal-definition-of-ruby-markup"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-2-1-abstract-definition-of-ruby-markup> a cov:Clause ;
+    cov:clauseNumber "2-1-abstract-definition-of-ruby-markup" ;
+    cov:clauseTitle "2.1  Abstract definition of  ruby markup"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "2-1-abstract-definition-of-ruby-markup"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-rp-abstract> a cov:Clause ;
+    cov:clauseNumber "rp-abstract" ;
+    cov:clauseTitle "2.2  The  ruby  element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "rp-abstract"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-2-3-the-rbc-element> a cov:Clause ;
+    cov:clauseNumber "2-3-the-rbc-element" ;
+    cov:clauseTitle "2.3  The  rbc  element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "2-3-the-rbc-element"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-2-4-the-rtc-element> a cov:Clause ;
+    cov:clauseNumber "2-4-the-rtc-element" ;
+    cov:clauseTitle "2.4  The  rtc  element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "2-4-the-rtc-element"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-2-5-the-rb-element> a cov:Clause ;
+    cov:clauseNumber "2-5-the-rb-element" ;
+    cov:clauseTitle "2.5  The  rb  element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "2-5-the-rb-element"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-2-6-the-rt-element> a cov:Clause ;
+    cov:clauseNumber "2-6-the-rt-element" ;
+    cov:clauseTitle "2.6  The  rt  element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "2-6-the-rt-element"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-2-7-the-rp-element> a cov:Clause ;
+    cov:clauseNumber "2-7-the-rp-element" ;
+    cov:clauseTitle "2.7  The  rp  element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "2-7-the-rp-element"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-3-1-ruby-on-the-web-vs-traditional-typographic-usage> a cov:Clause ;
+    cov:clauseNumber "3-1-ruby-on-the-web-vs-traditional-typographic-usage" ;
+    cov:clauseTitle "3.1 Ruby on the Web vs. traditional typographic  usage"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "3-1-ruby-on-the-web-vs-traditional-typographic-usage"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-3-2-font-size-of-ruby-text> a cov:Clause ;
+    cov:clauseNumber "3-2-font-size-of-ruby-text" ;
+    cov:clauseTitle "3.2 Font size of ruby text"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "3-2-font-size-of-ruby-text"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-3-3-positioning-of-ruby-text> a cov:Clause ;
+    cov:clauseNumber "3-3-positioning-of-ruby-text" ;
+    cov:clauseTitle "3.3 Positioning of ruby  text"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "3-3-positioning-of-ruby-text"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-fig3.4> a cov:Clause ;
+    cov:clauseNumber "fig3.4" ;
+    cov:clauseTitle "3.4 Presentation of ruby  markup"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "fig3.4"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-fig3.6> a cov:Clause ;
+    cov:clauseNumber "fig3.6" ;
+    cov:clauseTitle "3.5 Considerations for non-visual  rendering"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "fig3.6"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-3-6-alternatives-to-the-rp-element> a cov:Clause ;
+    cov:clauseNumber "3-6-alternatives-to-the-rp-element" ;
+    cov:clauseTitle "3.6 Alternatives to the   rp  element"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "3-6-alternatives-to-the-rp-element"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-fig3.8> a cov:Clause ;
+    cov:clauseNumber "fig3.8" ;
+    cov:clauseTitle "4. Conformance Criteria"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "fig3.8"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-appendices> a cov:Clause ;
+    cov:clauseNumber "appendices" ;
+    cov:clauseTitle "Appendices"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "appendices"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-a-ruby-module-for-xhtml> a cov:Clause ;
+    cov:clauseNumber "a-ruby-module-for-xhtml" ;
+    cov:clauseTitle "A.  Ruby module for  XHTML"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "a-ruby-module-for-xhtml"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-b-notes-on-design-decisions> a cov:Clause ;
+    cov:clauseNumber "b-notes-on-design-decisions" ;
+    cov:clauseTitle "B. Notes on design decisions"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "b-notes-on-design-decisions"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-c-notes-on-backwards-compatibility> a cov:Clause ;
+    cov:clauseNumber "c-notes-on-backwards-compatibility" ;
+    cov:clauseTitle "C.  Notes on backwards  compatibility"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "c-notes-on-backwards-compatibility"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-d-glossary> a cov:Clause ;
+    cov:clauseNumber "d-glossary" ;
+    cov:clauseTitle "D.  Glossary"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "d-glossary"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-g-SR> a cov:Clause ;
+    cov:clauseNumber "g-SR" ;
+    cov:clauseTitle "E.  Changes from Proposed  Recommendation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "g-SR"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-acknowledgements> a cov:Clause ;
+    cov:clauseNumber "acknowledgements" ;
+    cov:clauseTitle "Acknowledgements"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "acknowledgements"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-normative-references> a cov:Clause ;
+    cov:clauseNumber "normative-references" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "normative-references"@en .
+
+<https://hiltonroscoe.com/ns/gufo/ruby#Clause-xml1> a cov:Clause ;
+    cov:clauseNumber "xml1" ;
+    cov:clauseTitle "Informative References"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "xml1"@en .

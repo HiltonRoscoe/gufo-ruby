@@ -1,0 +1,172 @@
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Section 4 is normative. Simple conformance supports only the minimal content
+# model. Full conformance supports the maximal content model. A module
+# implementation has a third claim: it can supply either model.
+# This module does not import XHTML modularization. Section 3 of that
+# recommendation is cited for its own conformance, and it is the 10 April 2001 edition.
+
+<https://hiltonroscoe.com/ns/gufo/ruby#conformance> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ruby#> ;
+    rdfs:label "Ruby annotation conformance"@en .
+
+skos:definition a owl:AnnotationProperty .
+
+ruby:ConformanceClaim a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "conformance claim"@en ;
+    skos:definition "A claim that markup, a document type, a module implementation, a document, a generator, or an interpreter meets simple or full ruby conformance."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:RubyMarkup a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "ruby markup"@en ;
+    skos:definition "A fragment that contains one or more ruby elements."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:containsRuby a owl:ObjectProperty ;
+    rdfs:domain ruby:RubyMarkup ;
+    rdfs:range ruby:Ruby ;
+    rdfs:label "contains ruby"@en ;
+    skos:definition "Relates ruby markup to a ruby element in that markup."@en .
+
+ruby:SimpleRubyMarkup a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:RubyMarkup ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ruby:containsRuby ;
+        owl:someValuesFrom ruby:SimpleRuby
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ruby:containsRuby ;
+        owl:allValuesFrom ruby:SimpleRuby
+    ] ;
+    rdfs:label "simple ruby markup"@en ;
+    skos:definition "Ruby markup whose ruby elements all use the minimal content model."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:FullRubyMarkup a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:RubyMarkup ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ruby:containsRuby ;
+        owl:someValuesFrom ruby:Ruby
+    ] ;
+    rdfs:label "full ruby markup"@en ;
+    skos:definition "Ruby markup whose ruby elements use the maximal content model, so both simple and complex ruby are allowed."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:RubyDocument a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "ruby document"@en ;
+    skos:definition "A document that contains ruby markup and no ruby markup outside the content model it claims."@en ;
+    cov:clauseNumber "fig3.8" ;
+    rdfs:comment "Not a subclass of an XML document. The cited XML edition is the Second Edition."@en .
+
+ruby:containsMarkup a owl:ObjectProperty ;
+    rdfs:domain ruby:RubyDocument ;
+    rdfs:range ruby:RubyMarkup ;
+    rdfs:label "contains markup"@en ;
+    skos:definition "Relates a ruby document to ruby markup in that document."@en .
+
+ruby:SimpleRubyDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:RubyDocument ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ruby:containsMarkup ;
+        owl:allValuesFrom ruby:SimpleRubyMarkup
+    ] ;
+    rdfs:label "simple ruby document"@en ;
+    skos:definition "A document that contains simple ruby markup and does not contain complex ruby markup."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:FullRubyDocument a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:RubyDocument ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty ruby:containsMarkup ;
+        owl:someValuesFrom ruby:FullRubyMarkup
+    ] ;
+    rdfs:label "full ruby document"@en ;
+    skos:definition "A document that contains full ruby markup and does not contain ruby markup outside the maximal content model."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:RubyDocumentType a owl:Class , gufo:Type ;
+    gufo:categorizes ruby:RubyDocument ;
+    rdfs:label "ruby document type"@en ;
+    skos:definition "A type of ruby documents. A specific type is an instance of this class and a subclass of the ruby document. Both facets are asserted."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:ModuleImplementation a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "ruby module implementation"@en ;
+    skos:definition "A DTD or schema module designed to add ruby markup to other modules when a document type is assembled."@en ;
+    cov:clauseNumber "fig3.8" ;
+    rdfs:comment "Not an XSD component. XML Schema of 2 May 2001 is cited and not imported."@en .
+
+ruby:SimpleModuleImplementation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:ModuleImplementation ;
+    rdfs:label "simple ruby module implementation"@en ;
+    skos:definition "A module implementation designed to integrate simple ruby markup into document types."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:ComplexModuleImplementation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:ModuleImplementation ;
+    owl:disjointWith ruby:SimpleModuleImplementation ;
+    rdfs:label "complex ruby module implementation"@en ;
+    skos:definition "A module implementation designed to integrate full ruby markup into document types."@en ;
+    cov:clauseNumber "fig3.8" ;
+    rdfs:comment "The recommendation names this claim complex and says it integrates full ruby markup."@en .
+
+ruby:FullModuleImplementation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:ModuleImplementation ;
+    owl:disjointWith ruby:SimpleModuleImplementation , ruby:ComplexModuleImplementation ;
+    rdfs:label "full ruby module implementation"@en ;
+    skos:definition "A module implementation that can integrate either simple or full ruby markup, for example by a switch or by two separate modules."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:Generator a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "ruby generator"@en ;
+    skos:definition "A program that produces ruby markup."@en ;
+    cov:clauseNumber "fig3.8" ;
+    rdfs:comment "No finer gUFO class applies: a generator is a program, not a functional complex, a collection, or a quantity."@en .
+
+ruby:SimpleGenerator a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:Generator ;
+    rdfs:label "simple ruby generator"@en ;
+    skos:definition "A generator that produces simple ruby markup and does not produce complex ruby markup."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:FullGenerator a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:Generator ;
+    owl:disjointWith ruby:SimpleGenerator ;
+    rdfs:label "full ruby generator"@en ;
+    skos:definition "A generator that produces full ruby markup and does not produce ruby markup outside the maximal content model."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:Interpreter a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "ruby interpreter"@en ;
+    skos:definition "A program that accepts conforming ruby markup, rejects markup that does not conform, and reads the markup it accepts under this recommendation. Server-side tools and renderers are examples."@en ;
+    cov:clauseNumber "fig3.8" ;
+    rdfs:comment "No finer gUFO class applies: an interpreter is a program, not a functional complex, a collection, or a quantity."@en .
+
+ruby:SimpleInterpreter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:Interpreter ;
+    rdfs:label "simple ruby interpreter"@en ;
+    skos:definition "An interpreter that accepts simple ruby markup and rejects simple ruby markup that does not conform."@en ;
+    cov:clauseNumber "fig3.8" .
+
+ruby:FullInterpreter a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:Interpreter ;
+    owl:disjointWith ruby:SimpleInterpreter ;
+    rdfs:label "full ruby interpreter"@en ;
+    skos:definition "An interpreter that accepts full ruby markup and rejects ruby markup that does not conform."@en ;
+    cov:clauseNumber "fig3.8" .

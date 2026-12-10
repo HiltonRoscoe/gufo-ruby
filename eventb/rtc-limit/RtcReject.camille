@@ -1,0 +1,26 @@
+machine RtcReject /* Abstract machine for the prohibition on more than two ruby text containers. The event completes the rejection. The cardinality stays in the ontology. */
+
+sees RtcCtx
+
+variables
+  phase /* Current processing phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event rejectExcess /* Reject a ruby element that would carry a third ruby text container. */
+  any interpreter
+  where
+  @grd_phase phase=pending
+  @grd_interpreter interpreter∈Interpreter
+  then
+  @act_phase phase ≔ rejected
+  end
+
+end

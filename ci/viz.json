@@ -1,0 +1,9 @@
+{
+  "title": "Ruby Annotation",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "elements": "elements.ttl",
+    "conformance": "conformance.ttl",
+    "notes": "notes.ttl"
+  }
+}

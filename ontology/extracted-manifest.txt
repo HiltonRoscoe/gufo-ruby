@@ -1,0 +1,43 @@
+FILE references/ruby-annotation.html
+SECTIONS
+ruby-annotation		Ruby Annotation
+w3c-recommendation-31-may-2001-markup-errors-corrected-25-june-2008	ruby-annotation	 W3C  Recommendation  31 May 2001 (Markup errors corrected 25 June 2008)
+abstract	ruby-annotation	 Abstract 
+status-of-this-document	ruby-annotation	 Status of This Document 
+contents	ruby-annotation	 Contents 
+1-introduction	ruby-annotation	 1.  Introduction 
+1-1-what-is-ruby	1-introduction	 1.1 What is ruby? 
+fig1.3	1-introduction	 1.2 Ruby markup  overview 
+1-2-1-simple-ruby-markup	fig1.3	 1.2.1 Simple ruby markup 
+fig1.5	fig1.3	 1.2.2 Simple ruby  markup with parentheses 
+fig1.8	fig1.3	 1.2.3 Complex ruby markup 
+fig1.10	fig1.3	 1.2.4 Summary 
+2-formal-definition-of-ruby-markup	ruby-annotation	 2.  Formal definition of ruby  markup 
+2-1-abstract-definition-of-ruby-markup	2-formal-definition-of-ruby-markup	 2.1  Abstract definition of  ruby markup 
+rp-abstract	2-formal-definition-of-ruby-markup	 2.2  The  ruby  element 
+2-3-the-rbc-element	2-formal-definition-of-ruby-markup	 2.3  The  rbc  element 
+2-4-the-rtc-element	2-formal-definition-of-ruby-markup	 2.4  The  rtc  element 
+2-5-the-rb-element	2-formal-definition-of-ruby-markup	 2.5  The  rb  element 
+2-6-the-rt-element	2-formal-definition-of-ruby-markup	 2.6  The  rt  element 
+2-7-the-rp-element	2-formal-definition-of-ruby-markup	 2.7  The  rp  element 
+3-rendering-and-styling-considerations	ruby-annotation	 3. Rendering and styling  considerations 
+3-1-ruby-on-the-web-vs-traditional-typographic-usage	3-rendering-and-styling-considerations	 3.1 Ruby on the Web vs. traditional typographic  usage 
+3-2-font-size-of-ruby-text	3-rendering-and-styling-considerations	 3.2 Font size of ruby text 
+3-3-positioning-of-ruby-text	3-rendering-and-styling-considerations	 3.3 Positioning of ruby  text 
+fig3.4	3-rendering-and-styling-considerations	 3.4 Presentation of ruby  markup 
+fig3.6	3-rendering-and-styling-considerations	 3.5 Considerations for non-visual  rendering 
+3-6-alternatives-to-the-rp-element	3-rendering-and-styling-considerations	 3.6 Alternatives to the   rp  element 
+fig3.8	ruby-annotation	 4. Conformance Criteria 
+appendices	ruby-annotation	 Appendices 
+a-ruby-module-for-xhtml	ruby-annotation	 A.  Ruby module for  XHTML  
+b-notes-on-design-decisions	ruby-annotation	 B. Notes on design decisions 
+c-notes-on-backwards-compatibility	ruby-annotation	 C.  Notes on backwards  compatibility 
+d-glossary	ruby-annotation	 D.  Glossary 
+g-SR	ruby-annotation	 E.  Changes from Proposed  Recommendation 
+acknowledgements	ruby-annotation	 Acknowledgements 
+references	ruby-annotation	 References 
+normative-references	references	Normative References
+xml1	references	Informative References
+PRODUCTIONS
+PROVISIONS
+2-4-the-rtc-element	MUST NOT	More than two rtc elements MUST NOT appear inside a ruby element.

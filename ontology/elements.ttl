@@ -1,0 +1,247 @@
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows are in the spine comment and docs/clause-map.md.
+# This module does not import XML, XHTML modularization, XHTML 1.1, HTML, CSS,
+# XSLT, XSL, or XML Schema. No owner axiom of those ontologies is reused
+# by subclass or by import. Element, attribute, and the ruby module stay here.
+
+<https://hiltonroscoe.com/ns/gufo/ruby#elements> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ruby#> ;
+    rdfs:label "Ruby annotation elements"@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication and language
+# ---------------------------------------------------------------------------
+
+ruby:RubyAnnotationRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "ruby annotation recommendation"@en ;
+    skos:definition "The W3C Recommendation that states ruby markup."@en ;
+    cov:clauseNumber "w3c-recommendation-31-may-2001-markup-errors-corrected-25-june-2008" , "abstract" , "status-of-this-document" ;
+    rdfs:comment "One recommendation, dated 31 May 2001. The markup-error correction of 25 June 2008 is in the same file. It is not a separate erratum, so it is not markup:amends."@en .
+
+ruby:RubyMarkupLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "ruby markup language"@en ;
+    skos:definition "The rule-set for ruby markup: the six elements, the simple and complex content models, and the conformance claims."@en ;
+    cov:clauseNumber "fig1.10" , "2-formal-definition-of-ruby-markup" ;
+    rdfs:comment "Abstract individual. The recommendation that states the rules is an object. Section 2 is the normative definition of that rule-set."@en .
+
+ruby:RubyText a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "ruby text"@en ;
+    skos:definition "Short text placed alongside base text, as a pronunciation guide or a brief annotation."@en ;
+    cov:clauseNumber "1-1-what-is-ruby" ;
+    rdfs:comment "The associated run is this abstract text, not the rt element that spells it. The rt element aligns with an XML element and is not this class."@en .
+
+ruby:BaseText a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "base text"@en ;
+    skos:definition "Text that a ruby text annotates."@en ;
+    cov:clauseNumber "1-1-what-is-ruby" .
+
+# ---------------------------------------------------------------------------
+# Elements
+# ---------------------------------------------------------------------------
+
+ruby:RubyElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "ruby element"@en ;
+    skos:definition "An element of ruby markup. The six names are ruby, rbc, rtc, rb, rt, and rp."@en ;
+    rdfs:comment "Not a subclass of an XML element. The cited XML edition is the Second Edition of 6 October 2000."@en .
+
+ruby:ElementType a owl:Class , gufo:Type ;
+    gufo:categorizes ruby:RubyElement ;
+    rdfs:label "ruby element type"@en ;
+    skos:definition "A type of ruby elements. A specific type is an instance of this class and a subclass of the ruby element. Both facets are asserted."@en ;
+    rdfs:comment "Powertype. HermiT does not infer one facet from the other."@en .
+
+ruby:Ruby a owl:Class , gufo:SubKind , ruby:ElementType ;
+    rdfs:subClassOf ruby:RubyElement ;
+    rdfs:label "ruby"@en ;
+    skos:definition "The inline container for one ruby annotation, either simple markup or complex markup."@en ;
+    cov:clauseNumber "rp-abstract" ;
+    rdfs:comment "Common attributes only. The host language supplies those attributes. XHTML 1.1 is cited and not imported."@en .
+
+ruby:Rbc a owl:Class , gufo:SubKind , ruby:ElementType ;
+    rdfs:subClassOf ruby:RubyElement ;
+    rdfs:label "ruby base container"@en ;
+    skos:definition "The container for one or more ruby base elements in complex ruby markup."@en ;
+    cov:clauseNumber "2-3-the-rbc-element" .
+
+ruby:Rtc a owl:Class , gufo:SubKind , ruby:ElementType ;
+    rdfs:subClassOf ruby:RubyElement ;
+    rdfs:label "ruby text container"@en ;
+    skos:definition "The container for ruby text elements in complex ruby markup. A ruby element has at most two of these containers."@en ;
+    cov:clauseNumber "2-4-the-rtc-element" .
+
+ruby:Rb a owl:Class , gufo:SubKind , ruby:ElementType ;
+    rdfs:subClassOf ruby:RubyElement ;
+    rdfs:label "ruby base"@en ;
+    skos:definition "The element that marks base text. It does not contain a ruby element."@en ;
+    cov:clauseNumber "2-5-the-rb-element" .
+
+ruby:Rt a owl:Class , gufo:SubKind , ruby:ElementType ;
+    rdfs:subClassOf ruby:RubyElement ;
+    rdfs:label "ruby text element"@en ;
+    skos:definition "The element that marks ruby text. It does not contain a ruby element. In complex markup it may span more than one ruby base."@en ;
+    cov:clauseNumber "2-6-the-rt-element" .
+
+ruby:Rp a owl:Class , gufo:SubKind , ruby:ElementType ;
+    rdfs:subClassOf ruby:RubyElement ;
+    rdfs:label "ruby parenthesis"@en ;
+    skos:definition "An optional fallback delimiter used only in simple ruby markup. Its content is ignored when ruby is presented as ruby."@en ;
+    cov:clauseNumber "2-7-the-rp-element" , "fig1.5" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( ruby:Ruby ruby:Rbc ruby:Rtc ruby:Rb ruby:Rt ruby:Rp ) ] .
+
+ruby:SimpleRuby a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:Ruby ;
+    rdfs:label "simple ruby"@en ;
+    skos:definition "A ruby element whose content is one ruby base, one ruby text, and either no fallback delimiters or a pair of them."@en ;
+    cov:clauseNumber "1-2-1-simple-ruby-markup" ;
+    rdfs:comment "The minimal content model. Sibling order is not an OWL sequence. The cardinalities are the part of that model OWL 2 DL can state."@en .
+
+ruby:ComplexRuby a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf ruby:Ruby ;
+    owl:disjointWith ruby:SimpleRuby ;
+    rdfs:label "complex ruby"@en ;
+    skos:definition "A ruby element whose content is one ruby base container and one or two ruby text containers, and no fallback delimiter."@en ;
+    cov:clauseNumber "fig1.8" ;
+    rdfs:comment "The other alternative of the maximal content model. More than two ruby text containers is forbidden."@en .
+
+ruby:hasChild a owl:ObjectProperty ;
+    rdfs:domain ruby:RubyElement ;
+    rdfs:label "has child"@en ;
+    skos:definition "Relates a ruby element to an element it directly contains."@en ;
+    rdfs:comment "Host-language inline elements are not declared here. XHTML 1.1 is a citation."@en .
+
+ruby:annotates a owl:ObjectProperty ;
+    rdfs:domain ruby:Rt ;
+    rdfs:range ruby:Rb ;
+    rdfs:label "annotates"@en ;
+    skos:definition "Relates a ruby text element to the ruby base it annotates."@en .
+
+ruby:SimpleRuby rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rb ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rt ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rp ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:qualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rbc ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:qualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rtc ] .
+
+ruby:ComplexRuby rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rbc ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rtc ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:maxQualifiedCardinality "2"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rtc ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:qualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rb ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:qualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rt ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:qualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rp ] .
+
+ruby:Rbc rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rb ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:allValuesFrom ruby:Rb ] .
+
+ruby:Rtc rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass ruby:Rt ] ,
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:allValuesFrom ruby:Rt ] .
+
+ruby:Rp rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass ruby:RubyElement ] .
+
+ruby:Rb rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:allValuesFrom [ owl:complementOf ruby:Ruby ] ] .
+
+ruby:Rt rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ruby:hasChild ; owl:allValuesFrom [ owl:complementOf ruby:Ruby ] ] .
+
+# ---------------------------------------------------------------------------
+# Attributes
+# ---------------------------------------------------------------------------
+
+ruby:CommonAttribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "common attribute"@en ;
+    skos:definition "An attribute the host language supplies on every ruby element, such as an identifier, a class token, or a language tag."@en ;
+    rdfs:comment "The host attribute vocabulary is not declared here. XHTML modularization of 10 April 2001 is cited and not imported."@en .
+
+ruby:inheresInElement a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain ruby:CommonAttribute ;
+    rdfs:range ruby:RubyElement ;
+    rdfs:label "inheres in element"@en ;
+    skos:definition "Relates a common attribute to the ruby element it qualifies."@en .
+
+ruby:Rbspan a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "ruby base span"@en ;
+    skos:definition "The quality of a ruby text element that says how many ruby bases it spans. The number is an integer greater than zero. When the attribute is absent the span is one. Simple ruby markup does not use it."@en ;
+    cov:clauseNumber "2-6-the-rt-element" .
+
+ruby:spanCount a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain ruby:Rbspan ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "span count"@en ;
+    skos:definition "The positive integer that is the value of a ruby base span."@en .
+
+ruby:rbspanInheresIn a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain ruby:Rbspan ;
+    rdfs:range ruby:Rt ;
+    rdfs:label "span inheres in"@en ;
+    skos:definition "Relates a ruby base span to the ruby text element that carries it."@en .
+
+# ---------------------------------------------------------------------------
+# Abstract module and the two content models
+# ---------------------------------------------------------------------------
+
+ruby:RubyAbstractModule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "ruby abstract module"@en ;
+    skos:definition "The abstract module that groups the ruby element types, their attributes, and the minimal content model, in the sense of the XHTML modularization framework."@en ;
+    cov:clauseNumber "2-1-abstract-definition-of-ruby-markup" ;
+    rdfs:comment "Not a subclass of the 2010 abstract module. The cited modularization is 10 April 2001."@en .
+
+ruby:MinimalContentModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "minimal ruby content model"@en ;
+    skos:definition "The content model of simple ruby markup: one ruby base followed by one ruby text, or one ruby base, a fallback delimiter, one ruby text, and another fallback delimiter."@en ;
+    cov:clauseNumber "2-1-abstract-definition-of-ruby-markup" ;
+    rdfs:comment "Token order is not an OWL sequence. Simple ruby states the cardinalities."@en .
+
+ruby:MaximalContentModel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "maximal ruby content model"@en ;
+    skos:definition "The content model that allows either simple ruby markup or one ruby base container followed by one or two ruby text containers."@en ;
+    cov:clauseNumber "2-1-abstract-definition-of-ruby-markup" .
+
+ruby:RubyConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "ruby constraint"@en ;
+    skos:definition "A rule of ruby markup. It is the same rule for every subject."@en .
+
+ruby:atMostTwoRtc a ruby:RubyConstraint ;
+    rdfs:label "at most two ruby text containers"@en ;
+    skos:definition "A ruby element contains at most two ruby text containers."@en ;
+    cov:clauseNumber "2-4-the-rtc-element" .
+
+ruby:ExcessRtc a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty markup:violates ;
+        owl:hasValue ruby:atMostTwoRtc
+    ] ;
+    rdfs:label "excess ruby text containers"@en ;
+    skos:definition "A situation in which a ruby element contains more than two ruby text containers."@en ;
+    cov:clauseNumber "2-4-the-rtc-element" .

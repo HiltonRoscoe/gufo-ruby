@@ -1,0 +1,69 @@
+@prefix ruby: <https://hiltonroscoe.com/ns/gufo/ruby#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Examples. Specific document types are punned: each is an instance of the
+# document-type powertype and a subclass of the document class. Both facets
+# are asserted. The categorization shape reads the asserted graph.
+# One simple ruby and one complex ruby make the content-model questions non-vacuous.
+
+<https://hiltonroscoe.com/ns/gufo/ruby#examples> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/ruby#> ;
+    rdfs:label "Ruby annotation examples"@en .
+
+ruby:recommendation a ruby:RubyAnnotationRecommendation ;
+    markup:defines ruby:rubyLanguage ;
+    rdfs:label "Ruby Annotation, 31 May 2001"@en .
+
+ruby:rubyLanguage a ruby:RubyMarkupLanguage ;
+    rdfs:label "ruby markup"@en .
+
+ruby:simpleDocumentType a owl:Class , gufo:SubKind , ruby:RubyDocumentType ;
+    rdfs:subClassOf ruby:RubyDocument , ruby:SimpleRubyDocument ;
+    rdfs:label "example simple ruby document type"@en .
+
+ruby:sampleBase a ruby:Rb ;
+    rdfs:label "sample ruby base"@en .
+
+ruby:sampleText a ruby:Rt ;
+    ruby:annotates ruby:sampleBase ;
+    rdfs:label "sample ruby text"@en .
+
+ruby:sampleSimple a ruby:SimpleRuby ;
+    ruby:hasChild ruby:sampleBase , ruby:sampleText ;
+    rdfs:label "sample simple ruby"@en .
+
+ruby:sampleMarkup a ruby:SimpleRubyMarkup ;
+    ruby:containsRuby ruby:sampleSimple ;
+    rdfs:label "sample simple ruby markup"@en .
+
+ruby:sampleDocument a ruby:simpleDocumentType ;
+    ruby:containsMarkup ruby:sampleMarkup ;
+    rdfs:label "sample simple ruby document"@en .
+
+ruby:sampleComplexBase a ruby:Rb ;
+    rdfs:label "sample complex ruby base"@en .
+
+ruby:sampleComplexText a ruby:Rt ;
+    ruby:annotates ruby:sampleComplexBase ;
+    rdfs:label "sample complex ruby text"@en .
+
+ruby:sampleSpan a ruby:Rbspan ;
+    ruby:spanCount "1"^^xsd:positiveInteger ;
+    ruby:rbspanInheresIn ruby:sampleComplexText ;
+    rdfs:label "sample span of one"@en .
+
+ruby:sampleBaseContainer a ruby:Rbc ;
+    ruby:hasChild ruby:sampleComplexBase ;
+    rdfs:label "sample ruby base container"@en .
+
+ruby:sampleTextContainer a ruby:Rtc ;
+    ruby:hasChild ruby:sampleComplexText ;
+    rdfs:label "sample ruby text container"@en .
+
+ruby:sampleComplex a ruby:ComplexRuby ;
+    ruby:hasChild ruby:sampleBaseContainer , ruby:sampleTextContainer ;
+    rdfs:label "sample complex ruby"@en .
